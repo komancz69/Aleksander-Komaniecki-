@@ -2297,7 +2297,7 @@ footer .inner {
 
     <div class="op-form-box" id="op-form-box">
       <h3 class="op-h">Napisz opinię</h3>
-      <p class="op-sub">Zaznacz tylko te obszary, w których coś się zmieniło. Pozostałe zostaw jako „nie dotyczy”. Opinię przeczytam i opublikuję w ciągu kilku dni.</p>
+      <p class="op-sub">Zaznacz tylko te obszary, w których coś się zmieniło. Pozostałe zostaw jako „nie dotyczy”. Opinia pojawi się na stronie, gdy ją przeczytam i zatwierdzę.</p>
       <form id="op-form" onsubmit="return wyslijOpinie(event)">
         <div class="op-grid2">
           <div class="form-group">
@@ -2362,10 +2362,11 @@ footer .inner {
           </div>
         </div>
         <label class="op-zgoda"><input type="checkbox" id="op-zgoda" required> Zgadzam się na publikację mojej opinii na koheria.pl z podanym podpisem. Mogę w każdej chwili poprosić o jej usunięcie.</label>
+        <input type="text" id="op-www" name="www" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         <div class="op-btns">
-          <button type="submit" class="form-submit">Wyślij opinię e-mailem →</button>
-          <button type="button" class="form-submit op-sms" onclick="wyslijOpinie(event,'sms')">wyślij SMS</button>
+          <button type="submit" class="form-submit" id="op-send">Wyślij opinię →</button>
         </div>
+        <div class="op-msg" id="op-msg" role="status" hidden></div>
       </form>
     </div>
   </div>
@@ -2409,10 +2410,14 @@ footer .inner {
 .op-zgoda input{margin-top:3px}
 .op-btns{display:flex;gap:10px;flex-wrap:wrap}
 .op-btns .form-submit{width:auto;flex:1 1 220px}
+.op-msg{margin-top:16px;padding:14px 16px;border-radius:8px;font-size:15px;background:#e1efe5;color:#2f5e40}
+.op-msg.err{background:#f6e1dd;color:#8a3428}
 .op-btns .op-sms{background:transparent;color:var(--navy);border:1px solid var(--border);flex:0 1 160px}
 @media (max-width:640px){.op-grid2{grid-template-columns:1fr}.op-form-box{padding:20px}.op-scale span{min-width:34px;height:34px}}
 </style>
 <script>
+/* Adres automatu opinii (Google Apps Script). Pusty = formularz wysyła e-mail/SMS jak dawniej. */
+var OPINIE_API='';
 (function(){
   var OBSZ={cialo:'Ciało',umysl:'Umysł',emocje:'Emocje',duch:'Duchowość',sesja:'Sesja'};
   function esc(t){return String(t||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -2424,25 +2429,42 @@ footer .inner {
       +'<p class="op-txt">„'+esc(o.tekst)+'”</p>'+(oc?'<div class="op-oceny">'+oc+'</div>':'')
       +'<div class="op-kto"><b>'+esc(o.podpis)+'</b>'+(o.miejsce?' · '+esc(o.miejsce):'')+(o.data?' · '+esc(o.data):'')+'</div></article>';
   }
-  fetch('opinie.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(lista){
-    if(!Array.isArray(lista)||!lista.length) return;
+  function pokaz(lista){
+    if(!lista.length) return;
     var box=document.getElementById('op-list');box.innerHTML=lista.map(karta).join('');
     var kat=[];lista.forEach(function(o){if(o.kategoria&&kat.indexOf(o.kategoria)<0)kat.push(o.kategoria);});
+    var f=document.getElementById('op-filters');
     if(kat.length>1){
-      var f=document.getElementById('op-filters');f.hidden=false;
+      f.hidden=false;
       f.innerHTML='<button class="on" data-k="">Wszystkie</button>'+kat.map(function(k){return '<button data-k="'+esc(k)+'">'+esc(k)+'</button>';}).join('');
       f.onclick=function(e){var b=e.target.closest('button');if(!b)return;
         f.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
         box.querySelectorAll('.op-card').forEach(function(c){c.style.display=!b.dataset.k||c.dataset.kat===b.dataset.k?'':'none';});};
     }
-  }).catch(function(){});
+  }
+  function pobierz(url){return fetch(url,{cache:'no-cache'}).then(function(r){return r.json();}).then(function(x){return Array.isArray(x)?x:[];}).catch(function(){return [];});}
+  Promise.all([OPINIE_API?pobierz(OPINIE_API):Promise.resolve([]),pobierz('opinie.json')]).then(function(w){pokaz(w[0].concat(w[1]));});
 })();
 function wyslijOpinie(e,tryb){
   e.preventDefault();
   var f=document.getElementById('op-form');if(!f.reportValidity())return false;
   var v=function(id){return (document.getElementById(id).value||'').trim();};
-  var nazwy={cialo:'Ciało',umysl:'Umysł',emocje:'Emocje',duch:'Duchowość',sesja:'Sesja'},oc=[];
-  Object.keys(nazwy).forEach(function(k){var c=document.querySelector('input[name="op-'+k+'"]:checked');if(c&&c.value)oc.push(nazwy[k]+': '+c.value+'/5');});
+  var nazwy={cialo:'Ciało',umysl:'Umysł',emocje:'Emocje',duch:'Duchowość',sesja:'Sesja'},oc=[],oceny={};
+  Object.keys(nazwy).forEach(function(k){var c=document.querySelector('input[name="op-'+k+'"]:checked');if(c&&c.value){oc.push(nazwy[k]+': '+c.value+'/5');oceny[k]=+c.value;}});
+  var msg=document.getElementById('op-msg'),btn=document.getElementById('op-send');
+  if(OPINIE_API&&tryb!=='sms'){
+    btn.disabled=true;btn.textContent='Wysyłam...';
+    fetch(OPINIE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({
+      kategoria:v('op-kat'),miejsce:v('op-miejsce'),oceny:oceny,tekst:v('op-tekst'),podpis:v('op-podpis'),
+      kontakt:v('op-kontakt'),zgoda:document.getElementById('op-zgoda').checked,www:v('op-www')})})
+    .then(function(r){return r.json();}).then(function(r){
+      msg.hidden=false;
+      if(r.ok){msg.className='op-msg';msg.textContent='Dziękuję! Opinia dotarła. Pojawi się na stronie, gdy ją przeczytam i zatwierdzę.';f.reset();}
+      else{msg.className='op-msg err';msg.textContent=r.blad||'Coś poszło nie tak. Spróbuj ponownie.';}
+    }).catch(function(){msg.hidden=false;msg.className='op-msg err';msg.textContent='Nie udało się wysłać. Sprawdź internet i spróbuj ponownie.';})
+    .then(function(){btn.disabled=false;btn.textContent='Wyślij opinię →';});
+    return false;
+  }
   var t='OPINIA DO KOHERIA.PL\n'
     +'Rodzaj sesji: '+v('op-kat')+'\n'
     +(v('op-miejsce')?'Gdzie: '+v('op-miejsce')+'\n':'')
@@ -2451,8 +2473,7 @@ function wyslijOpinie(e,tryb){
     +'Podpis: '+v('op-podpis')+'\n'
     +(v('op-kontakt')?'Kontakt: '+v('op-kontakt')+'\n':'')
     +'Zgoda na publikację: TAK';
-  if(tryb==='sms') location.href='sms:+48791322978?body='+encodeURIComponent(t);
-  else location.href='mailto:'+['komanieckialek','gmail.com'].join('@')+'?subject='+encodeURIComponent('Opinia — '+v('op-kat'))+'&body='+encodeURIComponent(t);
+  pokazWysylke('Opinia — '+v('op-kat'),t,'Wyślij opinię');
   return false;
 }
 </script>
@@ -2544,10 +2565,9 @@ function wyslijOpinie(e,tryb){
           <label class="form-label" for="kf-wiad">Wiadomość (opcjonalnie)</label>
           <textarea class="form-textarea" id="kf-wiad" placeholder="Opisz krótko co Cię sprowadza..."></textarea>
         </div>
-        <button type="submit" class="form-submit">Wyślij e-mail →</button>
-        <button type="button" class="form-submit" style="margin-top:8px;background:transparent;color:var(--navy);border:1px solid var(--border);" onclick="wyslijKontakt(event,'sms')">lub wyślij SMS</button>
-        <p style="font-size:12px;color:var(--muted);margin-top:12px;text-align:center">
-          Otworzy się Twoja poczta lub SMS z gotową wiadomością. Odpiszę w ciągu 24 godzin.
+        <button type="submit" class="form-submit">Wyślij wiadomość →</button>
+                <p style="font-size:12px;color:var(--muted);margin-top:12px;text-align:center">
+          Wybierzesz: Gmail, program pocztowy, SMS albo skopiowanie treści. Odpiszę w ciągu 24 godzin.
         </p>
       </form>
 <script>
@@ -2560,8 +2580,7 @@ function wyslijKontakt(e, tryb){
     +'Interesuje mnie: '+(v('kf-temat')||'rozmowa')+' ('+v('kf-miejsce')+').\n'
     +(v('kf-wiad')?v('kf-wiad')+'\n':'')
     +'Kontakt do mnie: '+v('kf-kontakt');
-  if(tryb==='sms'){ location.href='sms:+48791322978?body='+encodeURIComponent(txt); }
-  else { location.href='mailto:komanieckialek@gmail.com?subject='+encodeURIComponent('Koheria.pl — '+(v('kf-temat')||'zapytanie'))+'&body='+encodeURIComponent(txt); }
+  pokazWysylke('Koheria.pl — '+(v('kf-temat')||'zapytanie'),txt,'Wyślij wiadomość');
   return false;
 }
 </script>
@@ -2644,5 +2663,6 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNauka()
 </script>
 
 <script src="lightbox.js" defer></script>
+<script src="wyslij.js" defer></script>
 </body>
 </html>

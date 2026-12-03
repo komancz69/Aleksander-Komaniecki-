@@ -367,7 +367,7 @@ footer a{color:var(--gold-l)}
   <div class="inner">
     <span class="tag">Zaproszenie</span>
     <h2>Zaproś mobilny gabinet</h2>
-    <p class="lead">Napisz, gdzie jesteś i dla ilu osób. Wiadomość otworzy się w Twojej poczcie albo w SMS, gotowa do wysłania.</p>
+    <p class="lead">Napisz, gdzie jesteś i dla ilu osób. Po kliknięciu wybierzesz: Gmail, program pocztowy, SMS albo skopiowanie treści.</p>
     <form id="zf" onsubmit="return zapros(event)">
       <div class="row">
         <div><label for="z-imie">Imię</label><input id="z-imie" required></div>
@@ -390,8 +390,7 @@ footer a{color:var(--gold-l)}
       <label for="z-wiad">Wiadomość (opcjonalnie)</label>
       <textarea id="z-wiad"></textarea>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-        <button class="btn btn-gold" type="submit">Wyślij e-mail →</button>
-        <button class="btn" type="button" style="border-color:var(--border);color:var(--navy)" onclick="zapros(event,'sms')">Wyślij SMS</button>
+        <button class="btn btn-gold" type="submit">Wyślij zaproszenie →</button>
         <a class="btn" style="border-color:var(--border);color:var(--navy)" href="tel:+48791322978">📞 791 322 978</a>
       </div>
     </form>
@@ -423,11 +422,11 @@ function zapros(e,tryb){
   var t='Dzień dobry, tu '+v('z-imie')+'.\nZapraszam mobilny gabinet: '+v('z-forma')+'.\nMiejscowość: '+v('z-miejsce')
     +(v('z-osoby')?'\nLiczba osób: '+v('z-osoby'):'')+(v('z-termin')?'\nTermin: '+v('z-termin'):'')
     +(v('z-wiad')?'\n'+v('z-wiad'):'')+'\nKontakt: '+v('z-kontakt');
-  if(tryb==='sms') location.href='sms:+48791322978?body='+encodeURIComponent(t);
-  else location.href='mailto:komanieckialek@gmail.com?subject='+encodeURIComponent('Mobilny gabinet — '+v('z-miejsce'))+'&body='+encodeURIComponent(t);
+  pokazWysylke('Mobilny gabinet — '+v('z-miejsce'),t,'Wyślij zaproszenie');
   return false;
 }
 </script>
 <script src="lightbox.js" defer></script>
+<script src="wyslij.js" defer></script>
 </body>
 </html>
