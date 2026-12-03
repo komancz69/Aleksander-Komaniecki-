@@ -1021,7 +1021,7 @@ footer .inner {
 </section>
 
 <!-- ══ DYPLOMY I CERTYFIKATY ══ -->
-<section id="dyplomy" style="background:var(--sand-d);">
+<section id="dyplomy" data-lb style="background:var(--sand-d);">
   <div class="inner py-xl">
     <span class="tag">Kwalifikacje</span>
     <h2 class="section-title">Dyplomy i certyfikaty</h2>
@@ -1861,7 +1861,7 @@ footer .inner {
     </div>
 
     <!-- Certyfikacje -->
-    <div class="gallery-content gactive" id="gal-cert">
+    <div class="gallery-content gactive" id="gal-cert" data-lb>
       <div class="gallery-grid">
         <div class="gallery-item">
           <img loading="lazy" src="zdjecia/web/m13a4146.jpg" alt="Certyfikat Trenera Emocji — Aleksander Komaniecki">
@@ -1886,7 +1886,7 @@ footer .inner {
     </div>
 
     <!-- Praca -->
-    <div class="gallery-content" id="gal-praca">
+    <div class="gallery-content" id="gal-praca" data-lb>
       <div class="gallery-grid">
         <div class="gallery-item">
           <img loading="lazy" src="zdjecia/web/54710.jpg" alt="Szkolenie grupowe" style="object-position:center center;">
@@ -1911,7 +1911,7 @@ footer .inner {
     </div>
 
     <!-- Poza pracą -->
-    <div class="gallery-content" id="gal-zycie">
+    <div class="gallery-content" id="gal-zycie" data-lb>
       <div class="gallery-grid">
         <div class="gallery-item">
           <img loading="lazy" src="zdjecia/web/img_9071.jpg" alt="Plaża o wschodzie słońca" style="object-position:center center;">
@@ -2465,5 +2465,6 @@ function closeNauka() {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNauka(); });
 </script>
 
+<script src="lightbox.js" defer></script>
 </body>
 </html>
