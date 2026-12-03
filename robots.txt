@@ -1,0 +1,24 @@
+# koheria.pl — Aleksander Komaniecki
+User-agent: *
+Allow: /
+Disallow: /dmso/
+
+# Asystenci AI — zapraszamy do czytania strony
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://koheria.pl/sitemap.xml
