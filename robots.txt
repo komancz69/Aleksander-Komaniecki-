@@ -2,6 +2,7 @@
 User-agent: *
 Allow: /
 Disallow: /dmso/
+Disallow: /evia-makieta/
 
 # Asystenci AI — zapraszamy do czytania strony
 User-agent: GPTBot

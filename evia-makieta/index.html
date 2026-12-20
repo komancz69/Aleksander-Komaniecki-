@@ -1,0 +1,376 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1030">
+<meta name="apple-mobile-web-app-capable" content="yes"><title>EVIA v1.3 — makieta na telefon</title><meta name="claude:search" content="Klikalna makieta aplikacji mobilnej EVIA do nagrywania snów, emocji i notatek, z kalendarzem, odtwarzaczem medytacji i ćwiczeniem oddechu. Przyciski i dolny pasek przechodzą między 37 ekranami jak w prawdziwej aplikacji, z przyciskiem wstecz, opisem ekranu i spisem. Ciemny, granatowy wygląd w stylu prototypu aplikacji na telefon."><style>
+:root{--navy:#0b1030;--navy2:#141a45;--navy3:#1e2660;--pearl:#f4efe6;--blue:#2456e0;--blueL:#7fb2ff;--muted:#9aa3c7;--warn:#ffcc66}
+*{box-sizing:border-box}
+.ekran{position:relative;background:var(--navy);color:var(--pearl);display:flex;flex-direction:column;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.tresc{flex:1;overflow-y:auto;padding:8px 16px 80px}
+.nav{display:flex;border-top:1px solid #222a5c;background:#0a0e2a}
+.nav div{flex:1;text-align:center;font-size:10px;padding:7px 0 10px;color:var(--muted);cursor:pointer}
+.nav div.on{color:#fff}.nav i{display:block;font-style:normal;font-size:18px;margin-bottom:2px}
+.scr{display:none}.scr.on{display:block}
+h2{font-size:19px;margin:6px 0 4px}.c{text-align:center}
+.sub{color:var(--muted);font-size:13px;margin:0 0 10px;line-height:1.45}
+.top{display:flex;justify-content:space-between;align-items:center;margin:2px 0 6px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:2px}
+.big{display:flex;justify-content:center;margin:34px 0 16px}
+.rec{width:180px;height:180px;border-radius:50%;border:none;background:radial-gradient(circle at 36% 30%,#7fb2ff,#2456e0 45%,#0a1d6b);color:#fff;font-size:20px;font-weight:700;box-shadow:0 0 0 14px #2456e022,0 0 0 30px #2456e011;cursor:pointer}
+.rec small{display:block;font-weight:400;font-size:11px;opacity:.85;margin-top:4px}
+.hint{text-align:center;color:var(--muted);font-size:13px;line-height:1.5}
+.card{background:var(--navy2);border-radius:14px;padding:11px 13px;margin:0 0 9px;font-size:14px;line-height:1.5}
+.card .t,.t2{font-size:12px;color:var(--muted);margin-bottom:4px}.t2{margin:10px 0 6px}
+.card.fb{border:1px solid #22b573;background:#10301f}.card.warn{border:1px solid #ffcc66;background:#2e2610}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
+.tile{border-radius:16px;padding:13px 8px;text-align:center;font-weight:600;font-size:14px;cursor:pointer}
+.tile span{display:block;font-size:24px;margin-bottom:4px}.tile small{display:block;font-weight:400;font-size:11px;opacity:.8}
+.t-sen{background:#2a1d55;border:2px solid #9b5de5}.t-emo{background:#3a1b14}.t-sug{background:#132a4f}.t-prz{background:#123a2a}.t-kal{background:#2e2610}.t-own{background:#1b2244;border:1px dashed #3a4386}.t-koh{background:#1d2a4a;border:2px solid #f4efe6}
+.btn{display:block;width:100%;border:none;border-radius:12px;padding:12px;font-size:15px;font-weight:600;cursor:pointer;margin:7px 0;background:var(--blue);color:#fff}
+.btn.ghost{background:transparent;border:1px solid #3a4386;color:var(--pearl);font-weight:500}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+.ikon{background:#1b2244;border:none;border-radius:12px;font-size:20px;padding:6px 10px;cursor:pointer}
+.q{background:var(--navy2);border-radius:14px;padding:11px 13px;margin-bottom:9px}.q p{margin:0 0 7px;font-size:14px}
+.skip{font-size:12px;color:var(--blueL);float:right}
+.chips{margin:4px 0}.chips span{display:inline-block;background:#222b6a;border-radius:20px;padding:5px 10px;margin:0 5px 6px 0;font-size:12px}.chips span.on{background:var(--blue)}
+.mic{display:inline-block;background:#222b6a;border-radius:20px;padding:5px 11px;font-size:12px}
+.wave{height:100px;margin:20px 0 8px}.timer{text-align:center;font-size:38px;font-weight:300;letter-spacing:2px}
+.bar{height:8px;border-radius:4px;background:#222b6a;overflow:hidden;margin:4px 0 8px}.bar i{display:block;height:100%}
+.lock{display:flex;align-items:center;gap:8px;background:var(--navy2);border-radius:12px;padding:10px 12px;margin-bottom:7px;font-size:14px;cursor:pointer}
+.lock .st{margin-left:auto;font-size:12px;color:var(--warn)}
+.opt{display:flex;align-items:center;gap:10px;background:var(--navy2);border-radius:12px;padding:10px 12px;margin-bottom:7px;font-size:14px}
+.opt .r{width:18px;height:18px;border-radius:50%;border:2px solid var(--blueL);flex:0 0 auto}.opt.sel .r{background:var(--blueL);box-shadow:inset 0 0 0 3px var(--navy2)}
+.safe{background:#2a1a12;border:1px solid #6b3a22;border-radius:12px;padding:9px 12px;font-size:12px;line-height:1.5;color:#ffd9c4;margin-top:8px}.safe.info{background:#14204a;border-color:#2a3a80;color:#cfd8ff}
+.flow .box{border-radius:12px;padding:10px 12px;margin:0 0 6px;font-size:12px}.flow .arr{text-align:center;color:var(--muted);font-size:12px}
+.area{border-radius:14px;padding:13px;margin-bottom:9px;font-size:14px;cursor:pointer}.area b{display:block;font-size:16px}
+.a-um{background:#3b82f622;border:1px solid #3b82f6}.a-em{background:#f2643c22;border:1px solid #f2643c}.a-ci{background:#22b57322;border:1px solid #22b573}.a-du{background:#9b5de522;border:1px solid #9b5de5}.a-sch{border:1px dashed #9aa3c7}
+.lst{display:flex;align-items:center;gap:10px;background:var(--navy2);border-radius:12px;padding:9px 11px;margin-bottom:7px;font-size:14px;cursor:pointer}
+.lst .cv{width:40px;height:40px;border-radius:10px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:19px}.lst small{display:block;color:var(--muted);font-size:11px}
+.klik{cursor:pointer}.klik:active{opacity:.7}
+.tl{border-left:2px solid #2a3270;margin-left:6px;padding-left:12px}
+.seg{display:flex;background:#141a45;border-radius:12px;padding:3px;margin:6px 0 8px}.seg>*{flex:1;text-align:center;padding:7px;border-radius:9px;font-size:13px;cursor:pointer}.seg .on{background:var(--blue)}
+.pills{display:flex;gap:6px;overflow-x:auto;margin:6px 0 10px;padding-bottom:2px}.pills>*{white-space:nowrap;background:#1b2244;border-radius:18px;padding:6px 12px;font-size:12px;cursor:pointer}.pills .on{background:var(--blue)}
+.wallet .kw{font-size:30px;font-weight:700;margin:2px 0 6px}.wallet small{font-size:11px;color:var(--muted)}
+.mm{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mi{background:#141a45;border-radius:10px;padding:9px;font-size:13px;cursor:pointer}
+.msg{max-width:82%;padding:9px 12px;border-radius:14px;margin:0 0 8px;font-size:14px;line-height:1.45}.msg.e{background:#1e2a66}.msg.u{background:#2f3a7a;margin-left:auto}
+.inp{display:flex;justify-content:space-between;background:#141a45;border-radius:22px;padding:10px 14px;color:var(--muted);font-size:13px;margin:8px 0}
+.zas{font-size:11px;background:#1b2244;border-radius:10px;padding:4px 8px;color:#cfd8ff;cursor:pointer}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:6px 0}.cal i{font-style:normal;text-align:center;font-size:12px;padding:6px 0;border-radius:8px;background:#141a45}.cal i.d{box-shadow:inset 0 -3px 0 #f2643c}.cal i.dz{background:var(--blue)}
+.koh{text-align:center}.slowo{font-size:22px;letter-spacing:3px;margin:16px 0 10px;color:#f4efe6;min-height:30px}
+.kwadrat{position:relative;width:200px;height:200px;margin:0 auto 14px;border:2px solid #f4efe655;border-radius:6px}
+.kwadrat i{position:absolute;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#fff,#f4efe6 50%,#7fb2ff);box-shadow:0 0 18px #cfe0ff;left:-12px;top:-12px}
+.tempo{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 8px;font-size:16px}
+.kb{width:44px;height:44px;border-radius:50%;border:1px solid #3a4386;background:transparent;color:#fff;font-size:22px;cursor:pointer}
+.apps{display:flex;gap:10px;margin:8px 0}.apps div{text-align:center;font-size:10px;color:#ccc;flex:1}.apps i{display:block;width:44px;height:44px;border-radius:12px;background:#222b6a;margin:0 auto 4px;font-style:normal;font-size:20px;line-height:44px}
+.preview{background:#f4efe6;color:#1b1f33;border-radius:14px;padding:12px;margin:8px 0}.mut2{font-size:11px;color:#5b6280}.pb{background:#2456e0;color:#fff;border-radius:10px;padding:7px;text-align:center;font-size:13px;margin-top:8px}
+.fb2{background:#fff;color:#111;border-radius:12px;overflow:hidden;margin-bottom:10px}.fb2 .img{height:110px;background:linear-gradient(135deg,#7a8bb5,#3c4a78);display:flex;align-items:center;justify-content:center;font-size:32px;color:#fff}.fb2 p{margin:0;padding:8px 10px;font-size:13px}
+.thumbs{display:flex;gap:8px;margin:8px 0}.thumbs i{width:64px;height:64px;border-radius:10px;background:#222b6a;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:24px}
+.foto{height:150px;border-radius:14px;background:#e9e4da;color:#333;display:flex;align-items:center;justify-content:center;font-size:54px;margin:8px 0}
+.nowe{display:inline-block;background:#ffcc66;color:#3a2800;font-size:10px;font-weight:800;border-radius:8px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+.mut{color:var(--muted);font-size:13px}
+.fab{position:absolute;right:14px;bottom:66px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7fb2ff,#2456e0 60%);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px #0009;cursor:pointer;z-index:5}
+.mies{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 8px;font-size:15px}.mies span{color:var(--muted);font-size:20px;padding:0 8px}
+.cal2{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cal2 b{text-align:center;font-size:11px;color:var(--muted);font-weight:500}
+.cal2 i{position:relative;font-style:normal;text-align:center;font-size:14px;padding:9px 0 12px;border-radius:10px;background:#141a45}
+.cal2 i u{position:absolute;left:50%;bottom:4px;width:6px;height:6px;margin-left:-3px;border-radius:50%}
+.cal2 i.dz{background:var(--blue)}.cal2 i.sel{outline:2px solid #f2643c}
+.leg2{font-size:11px;color:var(--muted);margin:8px 0}.leg2 i{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 4px 0 8px}
+.mini{width:42px;text-align:center;background:#1b2244;border-radius:10px;padding:4px 0;font-size:10px;color:var(--muted);flex:0 0 auto}.mini b{display:block;font-size:17px;color:#fff}.mini.r b{color:#c9b3ff}
+.ev{display:flex;gap:14px;align-items:center;background:#141a45;border:1px solid #f2643c66;border-radius:16px;padding:14px;margin:6px 0 4px}
+.datebl{width:62px;text-align:center;background:#f2643c;border-radius:12px;padding:6px 0;flex:0 0 auto}.datebl b{display:block;font-size:26px;line-height:1.1}.datebl small{font-size:11px;letter-spacing:1px}
+.evt{font-size:20px;font-weight:700}.evg{font-size:16px;margin:2px 0}.evm{font-size:12px;color:#cfd8ff}.rz{background:#f2643c33;border-radius:8px;padding:1px 6px}
+.podgl{display:flex;gap:10px;background:#0e1438;border-radius:14px;padding:10px;margin-bottom:6px}
+.calm{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;flex:0 0 120px;align-self:center}.calm i{font-style:normal;font-size:9px;text-align:center;padding:2px 0;border-radius:4px;color:#aeb5d6}.calm i.dz{background:#2456e0;color:#fff}.calm i.sel{background:#f2643c;color:#fff}
+.pasd{flex:1;display:flex;flex-direction:column;gap:5px;justify-content:center}.pd{display:flex;gap:6px;align-items:center;font-size:11px}.pd span{width:34px;color:var(--muted)}.pd i{font-style:normal;flex:1;border-radius:6px;padding:4px 6px;background:#1b2244}
+.pd.nowy i{background:#f2643c;color:#fff;font-weight:600}.b-z{background:#3b82f633!important}.b-s{background:#22b57333!important}
+.rw{background:#141a45;border-radius:14px;margin:8px 0;overflow:hidden}.rwi{display:flex;justify-content:space-between;gap:10px;padding:11px 13px;border-bottom:1px solid #222a5c;font-size:13px}.rwi span{color:var(--muted)}.rwi b{font-weight:500;text-align:right}
+.tydz{display:flex;gap:4px;margin:0 0 10px}.tydz i{flex:1;font-style:normal;text-align:center;font-size:10px;color:var(--muted);background:#141a45;border-radius:10px;padding:5px 0}.tydz i b{display:block;font-size:15px;color:#fff}.tydz i.on{background:#f2643c}
+.dzien .h{display:flex;gap:8px;align-items:flex-start;border-top:1px solid #1e2660;padding:6px 0;min-height:38px}.dzien .h>span{width:40px;font-size:11px;color:var(--muted);padding-top:3px}
+.blk{flex:1;border-radius:10px;padding:7px 10px;font-size:13px;cursor:pointer;line-height:1.35}.blk small{color:#ffd9c4;font-size:11px}
+.b-w{background:#9b5de533}.b-h{background:#f2643c;color:#fff}
+.etap{display:inline-block;font-size:10px;font-weight:700;border-radius:6px;padding:1px 6px;background:#2a3270;color:#cfd8ff;margin-left:6px}
+
+html,body{margin:0;height:100%;background:#05081c}
+.ekran{position:fixed;inset:0;max-width:480px;margin:0 auto;height:100dvh}
+.pasek{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 8px) 12px 6px;background:#0a0e2a;font-size:13px;color:#9aa3c7}
+.pasek b{color:#f4efe6;font-weight:600;font-size:13px;max-width:62%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb2{background:none;border:none;color:#f4efe6;font-size:20px;padding:4px 10px;cursor:pointer}
+.nav{padding-bottom:env(safe-area-inset-bottom)}
+#spis{position:absolute;inset:0;background:#0b1030f5;z-index:9;overflow-y:auto;padding:16px;display:none}#spis.on{display:block}
+.si{background:#141a45;border-radius:10px;padding:10px 12px;margin:0 0 6px;font-size:14px;cursor:pointer}.gr{font-size:12px;color:#9aa3c7;margin:12px 0 6px;text-transform:uppercase;letter-spacing:1px}
+#info{font-size:12px;color:#cfd8ff;background:#141a45;margin:0 0 8px;border-radius:10px;padding:8px 10px;display:none;line-height:1.5}#info.on{display:block}
+</style></head><body><div id="gate" style="position:fixed;inset:0;z-index:9999;background:#0b1030;display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,sans-serif">
+<div style="background:#141a45;border-radius:18px;padding:30px 26px;max-width:340px;width:100%;text-align:center;color:#f4efe6">
+<div style="font-size:30px;margin-bottom:6px">〰</div><h2 style="margin:0 0 4px;font-size:20px">EVIA · makieta</h2>
+<p style="color:#9aa3c7;font-size:13px;margin:0 0 16px">Materiał roboczy · podaj hasło</p>
+<input id="gate-pass" type="password" placeholder="hasło" style="width:100%;padding:12px;border:1px solid #3a4386;border-radius:10px;font-size:16px;text-align:center;background:#0b1030;color:#fff" onkeydown="if(event.key==='Enter')gateCheck()">
+<div id="gate-err" style="color:#ff9a7a;font-size:13px;height:18px;margin:6px 0 0"></div>
+<button onclick="gateCheck()" style="width:100%;margin-top:8px;background:#2456e0;color:#fff;border:none;border-radius:10px;padding:12px;font-size:15px;font-weight:600">Wejdź</button></div></div>
+<script>
+function gateOK(){document.getElementById('gate').style.display='none';try{sessionStorage.setItem('evia_ok','1')}catch(e){}}
+function gateCheck(){var v=(document.getElementById('gate-pass').value||'').trim().toLowerCase();
+ if(v==='2026'){gateOK();}else{document.getElementById('gate-err').textContent='Nieprawidłowe hasło';document.getElementById('gate-pass').value='';}}
+try{if(sessionStorage.getItem('evia_ok')==='1')gateOK();}catch(e){}
+</script>
+<div class="ekran"><div class="pasek"><button class="pb2" onclick="wstecz()">‹</button><b id="tyt"></b>
+<span><button class="pb2" onclick="document.getElementById('info').classList.toggle('on')">ⓘ</button><button class="pb2" onclick="document.getElementById('spis').classList.add('on')">☰</button></span></div>
+<div class="tresc" id="tresc"><div id="info"></div><section class="scr" data-n="1"><div class="top"><div class="logo"><svg width="26" height="26" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="#2456e0"/><path d="M20 100 C30 66 50 66 60 100 C69 126 87 126 96 100 C104 82 120 82 128 100 C135 110 149 110 156 100 C161 96 170 97 180 100" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/></svg>EVIA</div><button class="ikon" data-to="34" data-l="🎁" data-f="wejście do sklepu i prezentów">🎁</button></div>
+<div class="big"><button class="rec" data-to="2" data-l="NAGRYWAJ&lt;small&gt;sen · emocja · myśl · termin&lt;/small&gt;" data-f="">NAGRYWAJ<small>sen · emocja · myśl · termin</small></button></div>
+<p class="hint">Dzień dobry, Aniu. Nagraj, zanim sen zniknie.<br>Przegródkę wybierzesz potem.</p>
+<div class="lst klik" data-to="26" data-l="Dziś (kalendarz)" data-f=""><div class="card"><div class="t">📅 Dziś</div>10:00 Dentysta · 21:30 Wieczorna medytacja</div></div>
+<div class="lst klik" data-to="8" data-l="Wczoraj (dziennik)" data-f=""><div class="card"><div class="t">Wczoraj</div>2 wpisy w dzienniku emocji · 1 sen czeka na skojarzenia</div></div></section>
+<section class="scr" data-n="2"><h2 class="c" style="margin-top:26px">Słucham…</h2>
+<svg class="wave" viewBox="0 0 320 110" width="100%"><path d="M0 55 C20 10 40 10 60 55 C78 95 96 95 114 55 C130 25 150 25 166 55 C180 75 196 75 210 55 C222 45 236 45 250 55 C262 60 290 58 320 55" fill="none" stroke="#7fb2ff" stroke-width="5" stroke-linecap="round"/></svg>
+<div class="timer">01:42</div><p class="hint">Mów swobodnie. Zapis jest tylko na Twoim telefonie.</p>
+<div class="row" style="margin-top:24px"><button class="btn ghost" data-l="⏸ Pauza" data-f="pauza">⏸ Pauza</button><button class="btn ghost" data-l="📷 Zdjęcie" data-f="zdjęcie przypina się do nagrania">📷 Zdjęcie</button><button class="btn" data-to="3" data-l="■ Zakończ" data-f="">■ Zakończ</button></div>
+<p class="hint">📷 1 zdjęcie przypięte</p></section>
+<section class="scr" data-n="3"><h2>Gdzie to zapisać?</h2><p class="sub">EVIA podpowiada: <b style="color:#c9b3ff">to brzmi jak sen</b></p>
+<div class="tiles">
+<div class="tile t-sen klik" data-to="4" data-l="Sen" data-f=""><span>🌙</span>Sen<small>podpowiedź</small></div>
+<div class="tile t-emo klik" data-to="6" data-l="Emocje" data-f=""><span>💗</span>Emocje<small>dziennik</small></div>
+<div class="tile t-sug klik" data-to="23" data-l="Sugestia" data-f=""><span>💡</span>Sugestia<small>pomysł, intuicja</small></div>
+<div class="tile t-prz klik" data-to="23" data-l="Przemyślenie" data-f=""><span>✍️</span>Przemyślenie<small>refleksja</small></div>
+<div class="tile t-kal klik" data-to="27" data-l="Kalendarz" data-f=""><span>📅</span>Kalendarz<small>termin, wydarzenie</small></div>
+<div class="tile t-own klik" data-to="23" data-l="Praca (własna przegródka)" data-f=""><span>💼</span>Praca<small>własna</small></div>
+</div>
+<div class="row"><button class="btn ghost" data-l="Więcej…" data-f="pozostałe przegródki">Więcej…</button><button class="btn ghost" data-to="24" data-l="＋ Nowa przegródka" data-f="">＋ Nowa przegródka</button></div>
+<button class="btn ghost" data-to="8" data-l="Później (zostaw w skrzynce)" data-f="">Później (zostaw w skrzynce)</button></section>
+<section class="scr" data-n="4"><h2>🌙 Sen · 20 grudnia</h2><p class="sub">Transkrypcja gotowa · możesz poprawić tekst</p>
+<div class="card" contenteditable="true">Byłam w starym domu babci, ale pokoje były większe niż pamiętam. Szukałam klucza do drzwi na strych. Na schodach stał mężczyzna w szarym płaszczu…</div>
+<div class="chips"><span>🔊 nagranie: usuń po transkrypcji ✓</span><span>📷 1 zdjęcie</span></div>
+<button class="btn" data-to="22" data-l="🎙 Porozmawiaj z EVIĄ &lt;span class=&quot;nowe&quot;&gt;ETAP 2&lt;/span&gt;" data-f="">🎙 Porozmawiaj z EVIĄ <span class="nowe">ETAP 2</span></button>
+<button class="btn ghost" data-to="5" data-l="Pytania po kolei" data-f="">Pytania po kolei</button><button class="btn ghost" data-to="23" data-l="Zapisz bez pytań" data-f="">Zapisz bez pytań</button></section>
+<section class="scr" data-n="5"><h2>Pytania do snu</h2><button class="btn ghost" data-to="22" data-l="🎙 Zamiast pytań: rozmowa z EVIĄ" data-f="">🎙 Zamiast pytań: rozmowa z EVIĄ</button>
+<div class="q"><span class="skip">pomiń</span><p>1. Z jakim uczuciem się obudziłaś?</p><div class="chips"><span>spokój</span><span>ciekawość</span><span>lęk</span><span>smutek</span><span>+ inne</span></div></div>
+<div class="q"><span class="skip">pomiń</span><p>2. Gdzie czujesz ten sen w ciele?</p><div class="chips"><span>klatka</span><span>brzuch</span><span>gardło</span><span>nic</span></div></div>
+<div class="q"><span class="skip">pomiń</span><p>3. Mężczyzna w szarym płaszczu: kogo Ci przypomina?</p><span class="mic">🎙 odpowiedz głosem</span></div>
+<div class="q"><span class="skip">pomiń</span><p>4. Który moment był najważniejszy?</p><span class="mic">🎙</span></div>
+<button class="btn" data-to="7" data-l="Gotowe" data-f="">Gotowe</button></section>
+<section class="scr" data-n="6"><h2>💗 Dziennik emocji</h2><p class="sub">„Wkurzył mnie szef na zebraniu, czuję ścisk…”</p>
+<div class="q"><p>Jak nazwiesz tę emocję?</p><div class="chips"><span class=on>złość</span><span>żal</span><span>wstyd</span><span>lęk</span><span>bezsilność</span></div></div>
+<div class="q"><p>Jak silna teraz? <b>7 / 10</b></p><div class="bar"><i style="width:70%;background:#f2643c"></i></div></div>
+<div class="card fb"><div class="t">EVIA · informacja zwrotna</div><b>Twoja złość jest ważna i potrzebna.</b> Często mówi, że została przekroczona granica albo coś ważnego jest zagrożone. Teraz: 3 spokojne oddechy i nazwij, czego potrzebujesz.</div>
+<div class="row"><button class="btn ghost" data-to="25" data-l="ℹ️ O tej emocji" data-f="">ℹ️ O tej emocji</button><button class="btn ghost" data-to="22" data-l="🎙 Porozmawiaj" data-f="">🎙 Porozmawiaj</button></div>
+<div class="lst klik" data-to="28" data-l="propozycja praktyki" data-f=""><div class="cv" style="background:#22b57333">🟦</div><div>EVIA proponuje: Koherencja, 5 min<small>możesz pominąć</small></div></div>
+<div class="safe">Jeśli czujesz, że nie dajesz rady, zadzwoń: <b>116 123</b> lub <b>112</b>. EVIA nie zastępuje specjalisty.</div></section>
+<section class="scr" data-n="7"><h2>🌙 Dom babci i otwarty strych</h2><p class="sub">Refleksja EVII · propozycja, nie wyrok</p>
+<div class="card"><div class="t">Co może mówić ten sen</div>Dom babci kojarzy Ci się z bezpieczeństwem, strych z tym, czego „nie było wolno”. Może coś dotąd zamkniętego <b>otwiera się samo</b>?</div>
+<div class="card"><div class="t">Postać bez twarzy</div>Budziła ciekawość. <b>Czy zaczynasz coś nowego?</b></div>
+<div class="row"><button class="btn ghost" data-l="👍 trafia" data-f="zapis w historii wiedzy">👍 trafia</button><button class="btn ghost" data-l="🤔 częściowo" data-f="zapis">🤔 częściowo</button><button class="btn ghost" data-l="👎 nie" data-f="EVIA nie powtórzy">👎 nie</button></div>
+<div class="lst klik" data-to="33" data-l="Co EVIA o mnie wie" data-f=""><div class="card"><div class="t">Zapisane w</div>🧠 Co EVIA o mnie wie →</div></div>
+<button class="btn" data-to="8" data-l="Gotowe" data-f="">Gotowe</button></section>
+<section class="scr" data-n="8"><h2>Dziennik</h2><div class="seg"><span class="on">Oś czasu</span><div class="segb klik" data-to="26" data-l="Kalendarz" data-f="">Kalendarz</div></div>
+<div class="chips"><span class=on>wszystko</span><span>🌙 sny</span><span>💗 emocje</span><span>📅 wydarzenia</span><span>💼 Praca</span></div>
+<div class="card"><div class="t">Wzorce tego tygodnia</div>złość <div class="bar"><i style="width:60%;background:#f2643c"></i></div>motyw snów: <b>drzwi, dom</b> · przed wizytami: niepokój</div>
+<div class="tl">
+<div class="tlk c-sen klik" data-to="7" data-l="wpis: sen" data-f=""><div class="card"><div class="t">dziś 6:12 · sen</div>Dom babci i otwarty strych</div></div>
+<div class="tlk c-kal klik" data-to="27" data-l="wpis: wydarzenie" data-f=""><div class="card"><div class="t">dziś 10:00 · 🩺 wydarzenie</div>Dentysta · ul. Mickiewicza</div></div>
+<div class="tlk c-emo klik" data-to="6" data-l="wpis: emocja" data-f=""><div class="card"><div class="t">wczoraj 15:40 · emocje 7/10</div>Złość po zebraniu</div></div>
+</div></section>
+<section class="scr" data-n="9"><h2>Moje analizy</h2><p class="sub">Anna Maria Nowak · kod CS-7Q4K</p>
+<div class="card wallet"><div class="t">Twoje środki na odczyty</div><div class="kw">32 zł</div>
+<small>miesiące z EVIĄ</small><div class="bar"><i style="width:45%;background:#7fb2ff"></i></div>
+<small>zakupy ESSEVIA</small><div class="bar"><i style="width:30%;background:#d98a00"></i></div>
+<small>polecenia · praktyka</small><div class="bar"><i style="width:25%;background:#22b573"></i></div></div>
+<div class="row"><button class="btn ghost" data-l="Jak zdobywać środki?" data-f="zasady programu">Jak zdobywać środki?</button><button class="btn ghost" data-to="30" data-l="🤝 Poleć EVIĘ" data-f="">🤝 Poleć EVIĘ</button></div>
+<div class="lock klik" data-to="34" data-l="odczyt: kup w sklepie" data-f="">🔒 Plan Duszy<span class="st">49 zł → <b>Ty płacisz 17 zł</b></span></div>
+<div class="lock klik" data-to="34" data-l="odczyt: kup" data-f="">🔒 Numerologia chińska<span class="st">49 zł → <b>17 zł</b></span></div>
+<div class="lock klik" data-to="34" data-l="odczyt: kup" data-f="">🔒 Kalendarz Majów<span class="st">49 zł → <b>17 zł</b></span></div>
+<div class="lock" style="opacity:.7">✓ Profil Żywiołu (ESSEVIA)<span class="st" style="color:#22b573">otwarty</span></div>
+<div class="t2">Moje miejsca</div><div class="mm">
+<div class="mi klik" data-to="33" data-l="Co EVIA o mnie wie" data-f="">🧠 Co EVIA o mnie wie</div><div class="mi klik" data-to="16" data-l="Schowek" data-f="">🗂 Schowek</div><div class="mi klik" data-to="10" data-l="Dokumenty" data-f="">📄 Dokumenty</div>
+<div class="mi klik" data-to="32" data-l="Specjaliści" data-f="">🩺 Specjaliści</div><div class="mi klik" data-to="34" data-l="Sklep" data-f="">🎁 Sklep</div><div class="mi klik" data-to="12" data-l="Komunikaty" data-f="">🔔 Komunikaty</div>
+<div class="mi klik" data-to="11" data-l="Dane" data-f="">🛡 Dane</div><div class="mi klik" data-to="13" data-l="Urządzenia" data-f="">⌚ Urządzenia</div></div></section>
+<section class="scr" data-n="10"><h2>📄 Dokumenty i notatki</h2>
+<div class="row"><button class="btn" data-to="35" data-l="🎙 Notatka" data-f="">🎙 Notatka</button><button class="btn" data-to="36" data-l="📷 Zdjęcie" data-f="">📷 Zdjęcie</button></div>
+<div class="row"><button class="btn ghost" data-l="✍️ Tekst" data-f="notatka tekstowa">✍️ Tekst</button><button class="btn ghost" data-to="36" data-l="🖼 Z galerii" data-f="">🖼 Z galerii</button></div>
+<div class="lst klik" data-to="36" data-l="Do przypisania" data-f=""><div class="card"><div class="t">📥 Do przypisania (2)</div>Zdjęcia, których EVIA nie umiała przypisać</div></div>
+<div class="card"><div class="t">20.12 · 🩺 Zdrowie · teczka Morfologie 2026</div>Notatka „przed przychodnią” + 📷📷 · powiązane: Wizyta 26.12</div>
+<div class="card"><div class="t">03.12 · test</div>Wynik testu MBTI (PDF)</div>
+<button class="btn ghost" data-to="23" data-l="〰 EVIA, pomóż uporządkować" data-f="">〰 EVIA, pomóż uporządkować</button>
+<div class="safe info">EVIA porządkuje pliki tylko u Ciebie i <b>nie ocenia ich medycznie</b>.</div></section>
+<section class="scr" data-n="11"><h2>🛡 Gdzie są Twoje dane</h2><div class="flow">
+<div class="box" style="background:#123a2a"><b>📱 Twój telefon</b> (zaszyfrowane): nagrania · dziennik · kalendarz · dokumenty</div><div class="arr">↓ tylko tekst wpisu, na chwilę</div>
+<div class="box" style="background:#132a4f"><b>⚙️ EVIA w chmurze UE</b>: wynik wraca do telefonu, serwer go nie zapisuje</div><div class="arr">↕ tylko jeśli włączysz</div>
+<div class="box" style="background:#2a1d55"><b>🔐 Twój Sejf</b> (kopia, Twój klucz)</div></div>
+<div class="card"><div class="t">📍 Lokalizacja</div>wyłączona · funkcja pojawi się później, zawsze za zgodą</div>
+<button class="btn ghost" data-l="⬇ Pobierz moje dane" data-f="eksport">⬇ Pobierz moje dane</button><button class="btn ghost" data-l="🗑 Usuń wszystko" data-f="usuwa wszystko, także zdjęcia">🗑 Usuń wszystko</button></section>
+<section class="scr" data-n="12"><h2>🔔 Komunikaty</h2>
+<div class="opt"><span class="r"></span>Wyłączone</div><div class="opt sel"><span class="r"></span>Subtelne · 1× dziennie</div><div class="opt"><span class="r"></span>Regularne · rano, po południu, wieczorem</div>
+<div class="card"><div class="t">Pory</div>cisza nocna 22:00–7:00 ✓</div>
+<div class="card"><div class="t">🎁 Nagrody</div>spokojnie, w aplikacji ✓ · powiadomienie najwyżej 1× w miesiącu</div>
+<div class="card"><div class="t">🎂 Okazje z kalendarza</div>przypomnienie o dacie ✓ · podpowiedź prezentu ☐</div></section>
+<section class="scr" data-n="13"><h2>⌚ Urządzenia</h2><div class="card c"><svg width="70" height="70" viewBox="0 0 200 200"><circle cx="100" cy="100" r="93" fill="none" stroke="#9b5de5" stroke-width="8" opacity=".6"/><circle cx="100" cy="100" r="80" fill="#2456e0"/></svg><p><b>Wkrótce</b><br><span class="mut">Sensor koherencji Coheria · zegarki i opaski</span></p></div><button class="btn ghost" data-l="Powiadom mnie" data-f="zapis na listę">Powiadom mnie</button></section>
+<section class="scr" data-n="14"><h2>Coheria Space</h2><p class="sub">W tym tygodniu najwięcej działo się w <b style="color:#f2643c">Emocjach</b></p>
+<div class="area a-um klik" data-to="31" data-l="Umysł" data-f=""><b style='color:#7fb2ff'>Umysł</b>myśli, przekonania, skupienie</div>
+<div class="area a-em klik" data-to="31" data-l="Emocje" data-f=""><b style='color:#ff9a7a'>Emocje</b>wiedza, dziennik, wzorce, praktyki</div>
+<div class="area a-ci klik" data-to="31" data-l="Ciało" data-f=""><b style='color:#6fe0a8'>Ciało</b>oddech, koherencja, rutyny</div>
+<div class="area a-du klik" data-to="31" data-l="Duchowość" data-f=""><b style='color:#c9b3ff'>Duchowość</b>analizy, sny, Majowie, medytacje</div>
+<div class="area a-sch klik" data-to="16" data-l="Schowek" data-f=""><b>🗂 Schowek osobisty (M08)</b>ten sam co w EVII</div></section>
+<section class="scr" data-n="15"><div class="fb2"><div class="img">▶</div><p><b>Oddech 4-7-8: jak uspokoić układ nerwowy</b><br><span style="color:#666">Film · facebook.com · 6 min</span></p></div>
+<div class="card"><div class="t">EVIA rozpoznała: 🎬 film</div>Zapisuję: link, tytuł, miniaturę</div>
+<div class="chips"><span class=on>🗂 Schowek</span><span>lista: Oddech</span><span>🎧 do Słuchaj</span></div>
+<button class="btn" data-to="16" data-l="Zapisz" data-f="">Zapisz</button></section>
+<section class="scr" data-n="16"><h2>🗂 Schowek</h2><p class="sub">Twoje miejsce na później. Czeka, nie woła.</p>
+<div class="pills"><span class="on">Wszystko</span><span>Do obejrzenia</span><span>Oddech i praktyki</span><span>Sny i symbole</span><span>Od EVII</span><span>Więcej…</span></div>
+<div class="lst klik" data-to="16" data-l="zakładka" data-f=""><div class="cv" style="background:#22b57333">🌬</div><div>Oddech i praktyki<small>📌 przypięta · 7</small></div></div>
+<div class="lst klik" data-to="16" data-l="zakładka" data-f=""><div class="cv" style="background:#9b5de533">🌙</div><div>Sny i symbole<small>4</small></div></div>
+<div class="row"><button class="btn ghost" data-to="24" data-l="＋ Nowa zakładka" data-f="">＋ Nowa zakładka</button><button class="btn ghost" data-to="23" data-l="〰 Uporządkuj" data-f="">〰 Uporządkuj</button></div>
+<button class="btn ghost" data-to="17" data-l="↗ Udostępnij listę" data-f="">↗ Udostępnij listę</button></section>
+<section class="scr" data-n="17"><h2>↗ Udostępnij</h2><div class="opt sel"><span class="r"></span>Ten element</div><div class="opt"><span class="r"></span>Całą listę</div>
+<div class="preview"><div class="mut2">evia.org.pl/s/7Kq2</div><b>Oddech 4-7-8</b><div class="mut2">Źródło: facebook.com</div><div class="pb">Pobierz EVIĘ</div></div>
+<div class="row"><button class="btn ghost" data-to="16" data-l="👤 z imieniem" data-f="">👤 z imieniem</button><button class="btn ghost" data-to="16" data-l="🕶 anonimowo" data-f="">🕶 anonimowo</button></div></section>
+<section class="scr" data-n="18"><h2>🎧 Słuchaj</h2><p class="sub">Twoje dźwięki i praktyki, zawsze pod ręką</p>
+<button class="btn" data-to="19" data-l="▶ Wznów: Oddech 4-7-8 · 6:20 / 10:00" data-f="">▶ Wznów: Oddech 4-7-8 · 6:20 / 10:00</button>
+<div class="tiles">
+<div class="tile t-koh klik" data-to="28" data-l="Koherencja" data-f=""><span>🟦</span>Koherencja<small>oddech z kulką</small></div>
+<div class="tile t-sug klik" data-to="19" data-l="Medytacje" data-f=""><span>🧘</span>Medytacje<small>6</small></div>
+<div class="tile t-sen klik" data-to="19" data-l="Częstotliwości" data-f=""><span>〰</span>Częstotliwości<small>Hz · 9</small></div>
+<div class="tile t-prz klik" data-to="19" data-l="Do snu" data-f=""><span>🌙</span>Do snu<small>z wyłącznikiem</small></div>
+</div>
+<div class="chips"><span>174</span><span>396</span><span>432</span><span>528</span><span>963</span><span>alfa</span><span>theta</span></div>
+<div class="row"><button class="btn ghost" data-to="29" data-l="⏰ Ustaw rutynę" data-f="">⏰ Ustaw rutynę</button><button class="btn ghost" data-to="20" data-l="＋ Dodaj" data-f="">＋ Dodaj</button></div></section>
+<section class="scr" data-n="19"><div class="c" style="margin:20px 0"><svg width="120" height="120" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="#2456e0"/><path d="M20 100 C30 66 50 66 60 100 C69 126 87 126 96 100 C104 82 120 82 128 100 C135 110 149 110 156 100 C161 96 170 97 180 100" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/></svg></div><h2 class="c">Oddech 4-7-8</h2><p class="hint">nagranie własne · 10 min</p>
+<div class="bar"><i style="width:63%;background:#22b573"></i></div>
+<div class="row"><button class="btn ghost" data-l="⏪ 15 s" data-f="cofnij">⏪ 15 s</button><button class="btn" data-l="⏸" data-f="pauza">⏸</button><button class="btn ghost" data-l="15 s ⏩" data-f="dalej">15 s ⏩</button></div>
+<div class="card"><div class="t">🌙 Wyłącznik czasowy</div><div class="chips"><span>15 min</span><span class=on>30 min</span><span>60 min</span><span>do końca</span></div></div>
+<button class="btn ghost" data-to="21" data-l="■ Zakończ" data-f="">■ Zakończ</button></section>
+<section class="scr" data-n="20"><h2>＋ Dodaj do „Słuchaj”</h2><button class="btn ghost" data-to="15" data-l="↗ ze Spotify / YouTube" data-f="">↗ ze Spotify / YouTube</button>
+<div class="card"><div class="t">🔗 Wklej link</div>youtube.com/watch?v=…</div><button class="btn ghost" data-l="📁 Wgraj plik" data-f="mp3, m4a">📁 Wgraj plik</button>
+<div class="card"><div class="t">EVIA rozpoznała · YouTube · 1 h</div><b>528 Hz · głęboki spokój</b></div>
+<div class="chips"><span>Medytacje</span><span class=on>Częstotliwości</span><span>Do snu</span></div><button class="btn" data-to="18" data-l="Zapisz na półce" data-f="">Zapisz na półce</button></section>
+<section class="scr" data-n="21"><h2>Jak się teraz czujesz?</h2><p class="sub">Koherencja · 5 min · możesz pominąć</p>
+<div class="chips"><span>spokojniej</span><span>tak samo</span><span>lżej w ciele</span><span>sennie</span><span>niespokojnie</span></div>
+<div class="opt sel"><span class="r"></span>Zapisz w dzienniku emocji</div>
+<div class="card"><div class="t">W tym miesiącu</div>9 dni z praktyką ✓</div>
+<button class="btn" data-to="8" data-l="Gotowe" data-f="">Gotowe</button></section>
+<section class="scr" data-n="22"><div class="top"><b>〰 Rozmowa z EVIĄ</b><div class="zas klik" data-to="9" data-l="stan zasobów" data-f="">zostało 8 · nowa pula 1.01</div></div>
+<div class="msg e">Z jakim uczuciem się obudziłaś?</div>
+<div class="msg u">Ciekawość. Ale trochę też niepokój.</div>
+<div class="msg e">Ciekawość i niepokój naraz. Gdzie czujesz ten niepokój w ciele?</div>
+<div class="msg u">W brzuchu, lekko.</div>
+<div class="msg e">A mężczyzna w szarym płaszczu, kogo Ci przypomina? Pierwsze skojarzenie.</div>
+<div class="inp"><span>🎙 mów albo pisz…</span><span>🔊</span></div>
+<div class="row"><button class="btn ghost" data-to="5" data-l="Na pytania" data-f="">Na pytania</button><button class="btn" data-to="23" data-l="Zakończ i zapisz" data-f="">Zakończ i zapisz</button></div></section>
+<section class="scr" data-n="23"><h2>Zapiszę tak:</h2><p class="sub">Sprawdź i popraw, jeśli trzeba</p>
+<div class="opt sel"><span class="r"></span>🌙 Sen → Sny + „Relacja z mamą”</div>
+<div class="opt sel"><span class="r"></span>💗 ciekawość 6/10, niepokój 3/10 → Dziennik emocji</div>
+<div class="opt sel"><span class="r"></span>💡 „zadzwonić do siostry” → Sugestie</div>
+<div class="opt sel klik" data-to="27" data-l="termin → kalendarz" data-f=""><span class="r"></span>📅 „czwartek 10:00 dentysta” → Kalendarz</div>
+<button class="btn" data-to="7" data-l="Zapisz" data-f="">Zapisz</button><div class="row"><button class="btn ghost" data-l="Zmień" data-f="edycja pozycji">Zmień</button><button class="btn ghost" data-to="33" data-l="Co zrobiła EVIA" data-f="">Co zrobiła EVIA</button></div></section>
+<section class="scr" data-n="24"><h2>＋ Nowa przegródka</h2><div class="card"><div class="t">Nazwa</div><b>Oddychanie</b></div>
+<div class="card warn">Masz już <b>„Oddech i praktyki”</b>. Dodać tam czy utworzyć nową?</div>
+<div class="row"><button class="btn ghost" data-to="16" data-l="Dodaj tam" data-f="">Dodaj tam</button><button class="btn ghost" data-l="Utwórz nową" data-f="tworzy">Utwórz nową</button></div>
+<div class="t2">Jak EVIA ma dopytywać?</div>
+<div class="opt"><span class="r"></span>bez pytań</div><div class="opt"><span class="r"></span>jak przy śnie</div><div class="opt sel"><span class="r"></span>jak przy emocjach</div><div class="opt"><span class="r"></span>jak przy przemyśleniu</div>
+<div class="chips"><span>Umysł</span><span>Emocje</span><span class=on>Ciało</span><span>Duchowość</span></div><button class="btn" data-to="3" data-l="Utwórz" data-f="">Utwórz</button></section>
+<section class="scr" data-n="25"><h2>Złość</h2><p class="sub">irytacja · gniew · frustracja</p>
+<div class="card"><div class="t">Po co jest</div>chroni granice, sygnalizuje niesprawiedliwość, zablokowaną potrzebę</div>
+<div class="card"><div class="t">Gdzie w ciele</div>szczęka, klatka, ręce, ciepło</div>
+<div class="card"><div class="t">Jak się zachować</div>zatrzymaj się, oddech, nazwij, wyraź bez krzywdy</div>
+<div class="card fb"><b>„Twoja złość jest ważna. Chroni to, co dla Ciebie ważne.”</b></div>
+<div class="row"><button class="btn ghost" data-to="28" data-l="🟦 Praktyka" data-f="">🟦 Praktyka</button><button class="btn ghost" data-to="22" data-l="〰 Zapytaj EVIĘ" data-f="">〰 Zapytaj EVIĘ</button></div></section>
+<section class="scr" data-n="26"><div class="seg"><span class="on">Miesiąc</span><div class="segb klik" data-to="37" data-l="Dzień" data-f="">Dzień</div><div class="segb klik" data-to="8" data-l="Oś czasu" data-f="">Oś czasu</div></div>
+<div class="mies"><span>‹</span><b>Grudzień 2026</b><span>›</span></div>
+<div class="cal2"><b>pn</b><b>wt</b><b>śr</b><b>cz</b><b>pt</b><b>sb</b><b>nd</b><i></i><i class=" klik" data-to="37" data-l="dzień 1">1</i><i class=" klik" data-to="37" data-l="dzień 2">2</i><i class=" klik" data-to="37" data-l="dzień 3">3<u style="background:#7fb2ff"></u></i><i class=" klik" data-to="37" data-l="dzień 4">4</i><i class=" klik" data-to="37" data-l="dzień 5">5</i><i class=" klik" data-to="37" data-l="dzień 6">6</i><i class=" klik" data-to="37" data-l="dzień 7">7</i><i class=" klik" data-to="37" data-l="dzień 8">8<u style="background:#22b573"></u></i><i class=" klik" data-to="37" data-l="dzień 9">9</i><i class=" klik" data-to="37" data-l="dzień 10">10</i><i class=" klik" data-to="37" data-l="dzień 11">11</i><i class=" klik" data-to="37" data-l="dzień 12">12<u style="background:#7fb2ff"></u></i><i class=" klik" data-to="37" data-l="dzień 13">13</i><i class=" klik" data-to="37" data-l="dzień 14">14</i><i class=" klik" data-to="37" data-l="dzień 15">15<u style="background:#f2643c"></u></i><i class=" klik" data-to="37" data-l="dzień 16">16</i><i class=" klik" data-to="37" data-l="dzień 17">17</i><i class=" klik" data-to="37" data-l="dzień 18">18</i><i class=" klik" data-to="37" data-l="dzień 19">19</i><i class="dz klik" data-to="37" data-l="dzień 20">20<u style="background:#22b573"></u></i><i class=" klik" data-to="37" data-l="dzień 21">21</i><i class=" klik" data-to="37" data-l="dzień 22">22</i><i class=" klik" data-to="37" data-l="dzień 23">23</i><i class=" klik" data-to="37" data-l="dzień 24">24<u style="background:#c9b3ff"></u></i><i class=" klik" data-to="37" data-l="dzień 25">25</i><i class="sel klik" data-to="37" data-l="dzień 26">26<u style="background:#f2643c"></u></i><i class=" klik" data-to="37" data-l="dzień 27">27<u style="background:#c9b3ff"></u></i><i class=" klik" data-to="37" data-l="dzień 28">28</i><i class=" klik" data-to="37" data-l="dzień 29">29</i><i class=" klik" data-to="37" data-l="dzień 30">30</i><i class=" klik" data-to="37" data-l="dzień 31">31</i></div>
+<div class="leg2"><i style="background:#f2643c"></i>Zdrowie <i style="background:#22b573"></i>Dla siebie <i style="background:#c9b3ff"></i>Rodzina <i style="background:#7fb2ff"></i>Zawodowe</div>
+<div class="t2">Najbliższe</div>
+<div class="lst klik" data-to="37" data-l="wydarzenie → dzień" data-f=""><div class="mini"><b>26</b>czw</div><div><b>Dentysta</b> · 10:00<small>🩺 Zdrowie · ul. Mickiewicza</small></div></div>
+<div class="lst klik" data-to="34" data-l="urodziny → prezent" data-f=""><div class="mini r"><b>27</b>pt</div><div><b>Urodziny Marty</b> 🎂<small>ważna data · przypomnę 7 dni wcześniej</small></div></div>
+<button class="btn" data-to="27" data-l="＋ Nowe wydarzenie" data-f="">＋ Nowe wydarzenie</button></section>
+<section class="scr" data-n="27"><h2>📅 Zapiszę w kalendarzu</h2>
+<div class="ev"><div class="datebl"><small>CZW</small><b>26</b><small>GRU</small></div>
+<div><div class="evt">Dentysta</div><div class="evg">10:00 – 11:00</div><div class="evm">📍 ul. Mickiewicza · <span class="rz">🩺 Zdrowie</span></div></div></div>
+<div class="t2">Gdzie to trafi</div>
+<div class="podgl"><div class="calm"><i></i><i class="">1</i><i class="">2</i><i class="">3</i><i class="">4</i><i class="">5</i><i class="">6</i><i class="">7</i><i class="">8</i><i class="">9</i><i class="">10</i><i class="">11</i><i class="">12</i><i class="">13</i><i class="">14</i><i class="">15</i><i class="">16</i><i class="">17</i><i class="">18</i><i class="">19</i><i class="dz">20</i><i class="">21</i><i class="">22</i><i class="">23</i><i class="">24</i><i class="">25</i><i class="sel">26</i><i class="">27</i><i class="">28</i><i class="">29</i><i class="">30</i><i class="">31</i></div>
+<div class="pasd"><div class="pd"><span>9:00</span><i class="b-z">Praca: zebranie</i></div><div class="pd nowy"><span>10:00</span><i>Dentysta (nowe)</i></div><div class="pd"><span>13:00</span><i class="b-s">Koherencja</i></div></div></div>
+<div class="row"><button class="btn ghost" data-to="26" data-l="Miesiąc" data-f="">Miesiąc</button><button class="btn ghost" data-to="37" data-l="Cały dzień" data-f="">Cały dzień</button></div>
+<div class="rw"><div class="rwi klik" data-to="27" data-l="zmień rodzaj (8 startowych + własne)" data-f=""><span>Rodzaj</span><b>🩺 Zdrowie ›</b></div>
+<div class="rwi klik" data-to="27" data-l="zmień przypomnienia (kilka naraz)" data-f=""><span>Przypomnienie</span><b>dzień przed 20:00, 1 h przed ›</b></div>
+<div class="rwi klik" data-to="10" data-l="Dokumenty" data-f=""><span>Co zabrać</span><b>skierowanie, wyniki ›</b></div>
+<div class="rwi"><span>Po wizycie</span><b>„Jak było?” ✓</b></div>
+<div class="rwi"><span>Nagranie</span><b>usuń po zapisie ✓</b></div></div>
+<button class="btn" data-to="37" data-l="Zapisz" data-f="">Zapisz</button></section>
+<section class="scr" data-n="37"><div class="seg"><div class="segb klik" data-to="26" data-l="Miesiąc" data-f="">Miesiąc</div><span class="on">Dzień</span><div class="segb klik" data-to="8" data-l="Oś czasu" data-f="">Oś czasu</div></div>
+<div class="mies"><span>‹</span><b>Czwartek, 26 grudnia</b><span>›</span></div>
+<div class="tydz"><i>pn<b>23</b></i><i>wt<b>24</b></i><i>śr<b>25</b></i><i class="on">cz<b>26</b></i><i>pt<b>27</b></i><i>sb<b>28</b></i><i>nd<b>29</b></i></div>
+<div class="dzien">
+<div class="h"><span>6:00</span><div class="blk b-w klik" data-to="7" data-l="wpis: sen" data-f="">🌙 sen · 6:12</div></div>
+<div class="h"><span>7:00</span><div class="blk b-s klik" data-to="18" data-l="rutyna" data-f="">🌅 Poranna medytacja · 10 min</div></div>
+<div class="h"><span>9:00</span><div class="blk b-z klik" data-to="27" data-l="wydarzenie" data-f="">💼 Zebranie</div></div>
+<div class="h"><span>10:00</span><div class="blk b-h klik" data-to="27" data-l="wydarzenie" data-f="">🩺 <b>Dentysta</b> · ul. Mickiewicza<br><small>przypomnienie 1 h przed</small></div></div>
+<div class="h"><span>13:00</span><div class="blk b-s klik" data-to="28" data-l="praktyka" data-f="">🟦 Koherencja · 5 min</div></div>
+<div class="h"><span>21:30</span><div class="blk b-s klik" data-to="18" data-l="rutyna" data-f="">🌙 Wieczorna medytacja + 432 Hz</div></div></div>
+<button class="btn" data-to="27" data-l="＋ Nowe wydarzenie" data-f="">＋ Nowe wydarzenie</button></section>
+<section class="scr" data-n="28"><div class="koh"><div class="slowo" id="kslowo">wdech</div>
+<div class="kwadrat"><i id="kulka"></i></div>
+<div class="tempo"><button class="kb" data-l="−" data-f="wolniej o 1 s">−</button><span id="ktempo">4 · 4 · 4 · 4</span><button class="kb" data-l="+" data-f="szybciej o 1 s">+</button></div>
+<div class="chips"><span>3 min</span><span class=on>5 min</span><span>10 min</span><span>15 min</span></div><div class="chips"><span class=on>◻ kwadrat</span><span>○ koherencja serca 5/5</span><span>🎵 432 Hz</span></div>
+<button class="btn ghost" data-to="21" data-l="■ Zakończ" data-f="">■ Zakończ</button></div></section>
+<section class="scr" data-n="29"><h2>⏰ Moje rutyny</h2>
+<div class="opt sel"><span class="r"></span>🌅 Poranna medytacja · 7:00 · 10 min</div>
+<div class="opt sel"><span class="r"></span>🟦 Koherencja · 13:00 · 5 min</div>
+<div class="opt sel"><span class="r"></span>🌙 Wieczorna + 432 Hz · 21:30</div>
+<div class="opt"><span class="r"></span>🎵 Muzyka w częstotliwości · wybierz</div>
+<div class="chips"><span>pn</span><span>wt</span><span>śr</span><span>cz</span><span>pt</span><span>sb</span><span>nd</span></div>
+<div class="lst klik" data-to="9" data-l="środki" data-f=""><div class="card"><div class="t">Nagrody za regularność</div>15 dni praktyki w miesiącu = +5 zł na odczyty →</div></div>
+<button class="btn" data-to="26" data-l="Zapisz w kalendarzu" data-f="">Zapisz w kalendarzu</button></section>
+<section class="scr" data-n="30"><h2>🤝 Poleć EVIĘ</h2><div class="card"><div class="t">Twój kod</div><b style='font-size:22px;letter-spacing:2px'>ANIA-7K</b><br>evia.org.pl/z/ANIA7K</div>
+<div class="apps"><div><i>💬</i>Messenger</div><div><i>🟢</i>WhatsApp</div><div><i>✉️</i>SMS</div><div><i>📘</i>FB</div><div><i>📋</i>Kopiuj</div></div>
+<div class="card"><div class="t">Jak to działa</div>Bliska osoba dostaje zniżkę na start. Ty dostajesz środki na odczyty, gdy opłaci.</div>
+<button class="btn ghost" data-to="9" data-l="← Moje analizy" data-f="">← Moje analizy</button></section>
+<section class="scr" data-n="31"><h2 style="color:#ff9a7a">Emocje</h2>
+<div class="pills"><span class="on">Wiedza</span><div class="pl klik" data-to="8" data-l="Mój dziennik" data-f="">Mój dziennik</div><span>Wzorce</span><div class="pl klik" data-to="28" data-l="Praktyki" data-f="">Praktyki</div><div class="pl klik" data-to="18" data-l="Słuchaj" data-f="">Słuchaj</div><div class="pl klik" data-to="16" data-l="Schowek" data-f="">Schowek</div></div>
+<div class="lst klik" data-to="25" data-l="karta emocji" data-f=""><div class="cv" style="background:#f2643c33">🔥</div><div>Złość<small>po co jest, jak się zachować</small></div></div>
+<div class="lst klik" data-to="25" data-l="karta emocji" data-f=""><div class="cv" style="background:#3b82f633">🌊</div><div>Smutek<small>…</small></div></div>
+<div class="lst klik" data-to="25" data-l="karta emocji" data-f=""><div class="cv" style="background:#9b5de533">🌫</div><div>Lęk<small>…</small></div></div>
+<div class="card"><div class="t">EVIA</div>Chcesz dowiedzieć się, po co jest złość? Zapytaj mnie 〰</div></section>
+<section class="scr" data-n="32"><h2>🩺 Specjaliści</h2><div class="card"><div class="t">Przypisany</div><b>mgr Ewa K.</b> · psycholog · Gabinet Koherencja</div>
+<div class="opt sel"><span class="r"></span>Widzi: podsumowania snów i emocji</div>
+<div class="opt"><span class="r"></span>Może wysyłać mi pytania</div>
+<div class="opt"><span class="r"></span>Powiadom w trudnej chwili (zawsze zapytam)</div>
+<div class="opt"><span class="r"></span>Może się ze mną kontaktować</div>
+<div class="lst klik" data-to="22" data-l="pytanie specjalisty" data-f=""><div class="card"><div class="t">📩 Pytanie od specjalisty (1)</div>Odpowiedz w rozmowie z EVIĄ →</div></div>
+<button class="btn ghost" data-l="Kto ma dostęp i kiedy oglądał" data-f="dziennik dostępu">Kto ma dostęp i kiedy oglądał</button><button class="btn ghost" data-l="Cofnij wszystkie zgody" data-f="natychmiast">Cofnij wszystkie zgody</button></section>
+<section class="scr" data-n="33"><h2>🧠 Co EVIA o mnie wie</h2><div class="seg"><span class="on">Wiedza</span><span>Co zrobiła EVIA</span></div>
+<div class="card"><div class="t">20.12 · refleksja · 👍 trafia</div>Coś zamkniętego otwiera się samo (sen: strych)</div>
+<div class="card"><div class="t">tydzień · wzorzec</div>przed sprawami zdrowotnymi: niepokój, po nich ulga</div>
+<div class="card"><div class="t">19.12 · 👎 nie trafia</div>Hipoteza o pracy: EVIA jej nie powtórzy</div>
+<div class="card"><div class="t">Co zrobiła EVIA · dziś 6:20</div>sen → Sny + „Relacja z mamą” · <u>Cofnij</u></div>
+<div class="opt"><span class="r"></span>Tryb automatyczny (EVIA pyta tylko, gdy nie wie)</div>
+<button class="btn ghost" data-l="🗑 Usuń wybrane / wszystko" data-f="usuwanie wiedzy">🗑 Usuń wybrane / wszystko</button></section>
+<section class="scr" data-n="34"><h2>🎁 Sklep i prezenty</h2>
+<div class="card fb"><div class="t">🎂 Za 7 dni</div>Urodziny Marty (27.12). Przygotować prezent?</div>
+<div class="chips"><span>Esencje</span><span>Naczynia i celebracja</span><span>Dla dwojga</span><span>Bon podarunkowy</span></div>
+<div class="card"><div class="t">Twoje środki</div>32 zł na odczyty · kod −15% do sklepu gotowy</div>
+<button class="btn" data-l="Otwórz sklep ESSEVIA (www)" data-f="otwiera przeglądarkę">Otwórz sklep ESSEVIA (www)</button><button class="btn ghost" data-to="9" data-l="← Moje analizy" data-f="">← Moje analizy</button></section>
+<section class="scr" data-n="35"><h2>🎙 Notatka</h2><div class="timer">00:38</div>
+<div class="card">„Jestem przed przychodnią na Kościuszki, odbieram wyniki morfologii…”</div>
+<div class="thumbs"><i>📷</i><i>📷</i></div>
+<div class="row"><button class="btn ghost" data-l="⏸" data-f="pauza">⏸</button><button class="btn ghost" data-l="📷 (2)" data-f="kolejne zdjęcie">📷 (2)</button><button class="btn" data-to="23" data-l="■ Zakończ" data-f="">■ Zakończ</button></div></section>
+<section class="scr" data-n="36"><h2>📷 Nowe zdjęcie</h2><div class="foto">🧾</div>
+<div class="card fb">To wygląda na <b>wynik badania</b>. Dołączyć do notatki „przychodnia” sprzed 10 minut?</div>
+<button class="btn" data-to="10" data-l="Dołącz" data-f="">Dołącz</button><div class="row"><button class="btn ghost" data-to="35" data-l="Nowa notatka" data-f="">Nowa notatka</button><button class="btn ghost" data-to="10" data-l="Do przypisania" data-f="">Do przypisania</button></div></section></div><div class="fab" id="fab" data-to="22" data-l="〰 EVIA (rozmowa)">〰</div><nav class="nav"><div data-tab="nagraj" data-to="1" data-l="Nagraj"><i>🎙</i>Nagraj</div><div data-tab="dziennik" data-to="8" data-l="Dziennik"><i>📖</i>Dziennik</div><div data-tab="sluchaj" data-to="18" data-l="Słuchaj"><i>🎧</i>Słuchaj</div><div data-tab="ja" data-to="9" data-l="Ja"><i>👤</i>Ja</div><div data-tab="space" data-to="14" data-l="Space"><i>◎</i>Space</div></nav>
+<div id="spis"><div style="display:flex;justify-content:space-between;align-items:center"><b>Spis ekranów (37)</b><button class="pb2" onclick="document.getElementById('spis').classList.remove('on')">✕</button></div><div class="gr">🎙 Nagraj</div><div class="si" data-to="1" data-l="spis">1. Start: przycisk NAGRYWAJ <span class="etap">E1</span></div><div class="si" data-to="2" data-l="spis">2. Nagrywanie (+ 📷 zdjęcie) <span class="etap">E1</span></div><div class="si" data-to="3" data-l="spis">3. Gdzie to zapisać? (przegródki) <span class="etap">E1</span></div><div class="si" data-to="4" data-l="spis">4. Transkrypcja → rozmowa albo pytania <span class="etap">E1–2</span></div><div class="si" data-to="5" data-l="spis">5. Pytania do snu (Jung) <span class="etap">E1</span></div><div class="si" data-to="6" data-l="spis">6. Emocje: pytania + informacja zwrotna <span class="etap">E1</span></div><div class="si" data-to="7" data-l="spis">7. Refleksja EVII → historia wiedzy <span class="etap">E1</span></div><div class="si" data-to="22" data-l="spis">22. Rozmowa z EVIĄ <span class="etap">E2</span></div><div class="si" data-to="23" data-l="spis">23. EVIA: „Zapiszę tak:” <span class="etap">E1–2</span></div><div class="si" data-to="24" data-l="spis">24. Nowa przegródka / zakładka (strażnik) <span class="etap">E1</span></div><div class="gr">📖 Dziennik</div><div class="si" data-to="8" data-l="spis">8. Dziennik: oś czasu <span class="etap">E1</span></div><div class="si" data-to="26" data-l="spis">26. Kalendarz: widok miesiąca <span class="etap">E1</span></div><div class="si" data-to="27" data-l="spis">27. Zapiszę w kalendarzu (z nagrania) <span class="etap">E1</span></div><div class="si" data-to="37" data-l="spis">37. Kalendarz: widok dnia <span class="etap">E1</span></div><div class="gr">🎧 Słuchaj</div><div class="si" data-to="18" data-l="spis">18. 🎧 Słuchaj: półka + Koherencja <span class="etap">E1</span></div><div class="si" data-to="19" data-l="spis">19. Odtwarzacz + wyłącznik czasowy <span class="etap">E1</span></div><div class="si" data-to="20" data-l="spis">20. Dodaj: link albo plik <span class="etap">E1</span></div><div class="si" data-to="21" data-l="spis">21. Po praktyce: jak się czujesz? <span class="etap">E1–2</span></div><div class="si" data-to="28" data-l="spis">28. 🟦 Koherencja: oddech z kulką <span class="etap">E1</span></div><div class="si" data-to="29" data-l="spis">29. Ustaw rutynę (stałe godziny) <span class="etap">E1</span></div><div class="gr">👤 Ja</div><div class="si" data-to="9" data-l="spis">9. Ja · Moje analizy (licznik środków) <span class="etap">E1–2</span></div><div class="si" data-to="10" data-l="spis">10. Dokumenty i notatki (+ zdjęcia) <span class="etap">E1</span></div><div class="si" data-to="11" data-l="spis">11. Gdzie są Twoje dane <span class="etap">E1</span></div><div class="si" data-to="12" data-l="spis">12. Komunikaty <span class="etap">E1</span></div><div class="si" data-to="13" data-l="spis">13. Urządzenia (później) <span class="etap">E4</span></div><div class="si" data-to="15" data-l="spis">15. Udostępnij → EVIA (z internetu) <span class="etap">E2</span></div><div class="si" data-to="16" data-l="spis">16. Schowek: zakładki bez bałaganu <span class="etap">E2</span></div><div class="si" data-to="17" data-l="spis">17. Udostępnij dalej <span class="etap">E2–3</span></div><div class="si" data-to="30" data-l="spis">30. Poleć EVIĘ (kod) <span class="etap">E2</span></div><div class="si" data-to="32" data-l="spis">32. Specjaliści i zgody <span class="etap">E3</span></div><div class="si" data-to="33" data-l="spis">33. Co EVIA o mnie wie · Co zrobiła EVIA <span class="etap">E1–2</span></div><div class="si" data-to="34" data-l="spis">34. 🎁 Sklep i prezenty <span class="etap">E1</span></div><div class="si" data-to="35" data-l="spis">35. Notatka w trakcie + 📷 <span class="etap">E1</span></div><div class="si" data-to="36" data-l="spis">36. Przypisz zdjęcie (od zdjęcia) <span class="etap">E1</span></div><div class="gr">◎ Space</div><div class="si" data-to="14" data-l="spis">14. Coheria Space: 4 obszary <span class="etap">E3</span></div><div class="si" data-to="25" data-l="spis">25. ℹ️ O tej emocji (baza wiedzy) <span class="etap">E2</span></div><div class="si" data-to="31" data-l="spis">31. Obszar Emocje: pasek zakładek <span class="etap">E3</span></div></div></div>
+<script>
+const TABMAP = {"1": "nagraj", "2": "nagraj", "3": "nagraj", "4": "nagraj", "5": "nagraj", "6": "nagraj", "7": "nagraj", "8": "dziennik", "9": "ja", "10": "ja", "11": "ja", "12": "ja", "13": "ja", "14": "space", "15": "ja", "16": "ja", "17": "ja", "18": "sluchaj", "19": "sluchaj", "20": "sluchaj", "21": "sluchaj", "22": "nagraj", "23": "nagraj", "24": "nagraj", "25": "space", "26": "dziennik", "27": "dziennik", "37": "dziennik", "28": "sluchaj", "29": "sluchaj", "30": "ja", "31": "space", "32": "ja", "33": "ja", "34": "ja", "35": "ja", "36": "ja"}; const BEZFAB = [2, 22, 28]; const INFO = {"1": {"t": "Start: przycisk NAGRYWAJ", "o": "Jeden duży przycisk, także w widżecie na ekranie blokady (≤ 2 dotknięcia do nagrywania). U góry 🎁 wejście do sklepu (U13). Karta „Dziś” z kalendarza (U9). Pływający przycisk 〰 EVIA na prawie każdym ekranie (U4).", "e": "1", "u": "", "tab": "nagraj"}, "2": {"t": "Nagrywanie (+ 📷 zdjęcie)", "o": "Nagrywanie startuje od razu. <b>📷 w trakcie</b>: zdjęcie samo przypina się do tego nagrania (sen, emocja, notatka), U12. Nagranie najpierw w telefonie, także offline.", "e": "1", "u": "U12", "tab": "nagraj"}, "3": {"t": "Gdzie to zapisać? (przegródki)", "o": "5 stałych przegródek (nowa: <b>📅 Kalendarz</b>, U9) + do 4 własnych (np. „Praca”), reszta pod „Więcej”. EVIA podpowiada, decyduje człowiek. „＋ Nowa przegródka” ze strażnikiem podobnych nazw (U2/U3). Jeden mechanizm z zakładkami Schowka.", "e": "1", "u": "U3 · U9", "tab": "nagraj"}, "4": {"t": "Transkrypcja → rozmowa albo pytania", "o": "Mowa → tekst do poprawy. Nagranie <b>usuwane po transkrypcji</b> (domyślnie). Dalej dwie drogi: <b>🎙 Porozmawiaj z EVIĄ</b> (etap 2, U1/U4) albo pytania po kolei (etap 1). Albo od razu „Zapiszę tak”.", "e": "1–2", "u": "U4", "tab": "nagraj"}, "5": {"t": "Pytania do snu (Jung)", "o": "Do 7 pytań, każde do pominięcia. Na górze przejście do <b>rozmowy z EVIĄ</b>, która zadaje te same pytania i dopytuje (etap 2).", "e": "1", "u": "U1", "tab": "nagraj"}, "6": {"t": "Emocje: pytania + informacja zwrotna", "o": "Po zapisie <b>zawsze informacja zwrotna</b> (U7): uznanie („każda emocja jest ważna i potrzebna”), co niesie, co zrobić teraz. <b>ℹ️ O tej emocji</b> = baza wiedzy (etap 2, treści Aleksandra). Propozycja dźwięku/praktyki do pominięcia. Bezpiecznik zawsze.", "e": "1", "u": "U7 · U4", "tab": "nagraj"}, "7": {"t": "Refleksja EVII → historia wiedzy", "o": "Hipoteza, nie wyrok, zawsze z pytaniem. Ocena „trafia / częściowo / nie” trafia do <b>historii wiedzy o kliencie</b> (U8) i wpływa na kolejne pytania, wzorce i podpowiedzi. Odrzuconych interpretacji EVIA nie powtarza.", "e": "1", "u": "U8", "tab": "nagraj"}, "8": {"t": "Dziennik: oś czasu", "o": "Wszystkie wpisy na jednej osi. Przełącznik <b>Oś czasu / Kalendarz</b> (U9). Filtry: stałe i własne przegródki (U3). Wzorce opisowo, bez punktów.", "e": "1", "u": "U9", "tab": "dziennik"}, "9": {"t": "Ja · Moje analizy (licznik środków)", "o": "Odczyty w <b>„Moje analizy”</b>. Na górze <b>licznik środków</b> z 3 źródeł: miesiące z EVIĄ, zakupy ESSEVIA, polecenia (+ regularność praktyki, U13). Przy odczycie „Ty płacisz”, <b>minimum 1 zł</b>. Zakup w sklepie www (aplikacja darmowa).", "e": "1–2", "u": "U11", "tab": "ja"}, "10": {"t": "Dokumenty i notatki (+ zdjęcia)", "o": "Dwie drogi: <b>od notatki</b> (🎙, w trakcie 📷 → zdjęcia przypięte) albo <b>od zdjęcia</b> (potem przypisanie). EVIA podpowiada rodzaj, teczkę i powiązania (np. wizyta z kalendarza), zapis za zgodą; automat opcjonalny. Porządkuje, <b>nie interpretuje medycznie</b>.", "e": "1", "u": "U12 · U4", "tab": "ja"}, "11": {"t": "Gdzie są Twoje dane", "o": "Telefon najpierw, serwer nie przechowuje treści, Sejf za zgodą. Lokalizacja: <b>wyłączona, wprowadzimy później</b> z pakietem prawnym (U12: RODO, dane o zdrowiu z miejsc).", "e": "1", "u": "U12", "tab": "ja"}, "12": {"t": "Komunikaty", "o": "Styl i pory komunikatów. <b>Przypomnienia o nagrodach</b> domyślnie włączone, ale spokojne (push maks. 1/mc, tylko ważny moment). Przypomnienia o prezentach: domyślnie tylko data, link do sklepu włącza klient.", "e": "1", "u": "U13", "tab": "ja"}, "13": {"t": "Urządzenia (później)", "o": "Etap 4: sensor koherencji Coheria, zegarki i opaski. Później kulka w Koherencji może reagować na rytm serca (U13).", "e": "4", "u": "", "tab": "ja"}, "14": {"t": "Coheria Space: 4 obszary", "o": "4 obszary w kolorach K20. Wejście w obszar otwiera u góry <b>pasek zakładek obszaru</b> (U14), z bazą wiedzy w każdym. Tu przykład: Emocje.", "e": "3", "u": "U14", "tab": "space"}, "15": {"t": "Udostępnij → EVIA (z internetu)", "o": "Z Facebooka czy YouTube: „Udostępnij → EVIA”. Link + podgląd + notatka, nie kopia. Do Schowka albo, gdy to muzyka, do „Słuchaj”.", "e": "2", "u": "", "tab": "ja"}, "16": {"t": "Schowek: zakładki bez bałaganu", "o": "Element może być na kilku zakładkach (jak playlisty). Zakładki startowe, maks. 8 widocznych, reszta „Więcej”, tylko 2 poziomy, uśpione po 90 dniach, <b>strażnik podobnych nazw</b>, „EVIA, pomóż uporządkować” (nic bez zgody).", "e": "2", "u": "U2", "tab": "ja"}, "17": {"t": "Udostępnij dalej", "o": "Odbiorca widzi evia.org.pl/s/…: źródło, kto zapisał (albo anonimowo), „zapisane w EVII” i „Pobierz EVIĘ”. Notatki, emocje i sny nigdy nie są udostępniane.", "e": "2–3", "u": "", "tab": "ja"}, "18": {"t": "🎧 Słuchaj: półka + Koherencja", "o": "Jedno dotknięcie: „Wznów”, ulubione, działy. Nowe: <b>🟦 Koherencja</b> (oddech z kulką na kwadracie) i <b>Ustaw rutynę</b> (stałe godziny w kalendarzu). Linki Spotify/YouTube + własne pliki. W subskrypcji.", "e": "1", "u": "U13", "tab": "sluchaj"}, "19": {"t": "Odtwarzacz + wyłącznik czasowy", "o": "Własne pliki grają w EVII w tle i offline. Spotify/YouTube otwierają się w swoich aplikacjach. Wyłącznik 15/30/60 min ze ściszaniem.", "e": "1", "u": "", "tab": "sluchaj"}, "20": {"t": "Dodaj: link albo plik", "o": "Udostępnij → EVIA ze Spotify/YouTube, wklej link albo wgraj plik. EVIA podpowiada dział (np. „528 Hz” → Częstotliwości).", "e": "1", "u": "", "tab": "sluchaj"}, "21": {"t": "Po praktyce: jak się czujesz?", "o": "Opcjonalne pytanie → dziennik emocji z nazwą praktyki. Po „Do snu”: rano „nagraj sen”. Praktyka ≥ 3 min liczy się do <b>dni z praktyką</b> (nagrody za regularność, U13, bez serii).", "e": "1–2", "u": "U13", "tab": "sluchaj"}, "22": {"t": "Rozmowa z EVIĄ", "o": "<b>Etap 2.</b> EVIA zadaje pytania (Jung / emocje) w rozmowie, dopytuje, zbiera materiał. Tekst z dyktowaniem; odpowiedzi czytane przez telefon na życzenie (0 zł). Maks. ok. 8 wymian, potem „Zapiszę tak”. <b>Pula rozmów zeruje się co miesiąc</b> (U6). Bezpiecznik działa na bieżąco.", "e": "2", "u": "U1 · U4 · U5 · U6", "tab": "nagraj"}, "23": {"t": "EVIA: „Zapiszę tak:”", "o": "EVIA rozkłada materiał do miejsc: sen, emocja, sugestia, termin, link. Człowiek zatwierdza jednym „Zapisz”, każdą pozycję może zmienić. <b>Automat</b> (opcjonalny, U4/U12): EVIA pyta tylko, gdy nie wie. Wszystko w „Co zrobiła EVIA” z Cofnij.", "e": "1–2", "u": "U4 · U12", "tab": "nagraj"}, "24": {"t": "Nowa przegródka / zakładka (strażnik)", "o": "Wspólny mechanizm dla przegródek (ekran 3) i zakładek Schowka (16). Strażnik: „Masz już »Oddech«”. Przy przegródce wybór <b>„Jak EVIA ma dopytywać?”</b>. Ikona i kolor obszaru K20.", "e": "1", "u": "U2 · U3", "tab": "nagraj"}, "25": {"t": "ℹ️ O tej emocji (baza wiedzy)", "o": "Karta z bazy wiedzy (treści Aleksandra, etap 2): po co jest, skąd przychodzi, gdzie w ciele, jak się zachować, czego potrzebuje, zdanie uznania, praktyka. EVIA w rozmowie korzysta z tej bazy.", "e": "2", "u": "U7 · U14", "tab": "space"}, "26": {"t": "Kalendarz: widok miesiąca", "o": "Kalendarz połączony z dziennikiem. Przełącznik <b>Miesiąc · Dzień · Oś czasu</b> (U15). Kropki w kolorze rodzaju wydarzenia, dziś podświetlone. Dotknięcie dnia → widok dnia (37). <b>Ważne daty</b> co rok; urodziny → przypomnienie, opcjonalnie prezent (U13). Smutne daty bez sklepu.", "e": "1", "u": "U9 · U10 · U13 · U15", "tab": "dziennik"}, "27": {"t": "Zapiszę w kalendarzu (z nagrania)", "o": "Z nagrania „W czwartek o dziesiątej dentysta na Mickiewicza” EVIA wyciąga co/kiedy/gdzie. <b>Czytelna karta</b> (duża data i godzina) + <b>podgląd, gdzie wydarzenie trafi</b>: mały miesiąc z zaznaczonym dniem i pasek dnia z sąsiednimi wydarzeniami (widać, czy nie koliduje). Każdy wiersz (rodzaj, przypomnienie, co zabrać) dotknięciem do zmiany. Wejście do pełnego miesiąca i dnia (U15). Nagranie kasowane po zapisie.", "e": "1", "u": "U9 · U10 · U15", "tab": "dziennik"}, "37": {"t": "Kalendarz: widok dnia", "o": "<b>Nowy (U15).</b> Dzień jako oś godzin: wydarzenia (kolor rodzaju), rutyny, wpisy z dziennika (sen o 6:12) w jednym miejscu. Pasek tygodnia u góry, ‹ › poprzedni/następny dzień. Dotknięcie bloku otwiera wydarzenie albo praktykę.", "e": "1", "u": "U15", "tab": "dziennik"}, "28": {"t": "🟦 Koherencja: oddech z kulką", "o": "Kulka krąży po kwadracie: <b>wdech · zatrzymaj · wydech · zatrzymaj</b>. Ekran nie rozprasza (bez liczników, powiadomienia wyciszone). Tempo <b>− / +</b> skokowo co 1 s (3–8 s na ścianę), zmiana od następnego okrążenia. Wariant „Koherencja serca” 5/5 po okręgu. Język: praktyka oddechu i skupienia (bez obietnic zdrowotnych).", "e": "1", "u": "U13", "tab": "sluchaj"}, "29": {"t": "Ustaw rutynę (stałe godziny)", "o": "Rutyna = wydarzenie powtarzalne w kalendarzu (rodzaj „Dla siebie”). Przypomnienie otwiera praktykę jednym dotknięciem. Pominięcie niczego nie psuje. Dni z praktyką → środki (spokojnie, bez serii).", "e": "1", "u": "U13", "tab": "sluchaj"}, "30": {"t": "Poleć EVIĘ (kod)", "o": "Link z kodem przez Messenger, WhatsApp, SMS, FB. Poleceni instaluje (App Store / Google Play), przy płatności w sklepie kod daje mu zniżkę, a polecającemu środki na odczyty, <b>dopiero po płatności</b>. Wartości do ustalenia w makiecie polityki cen.", "e": "2", "u": "U11", "tab": "ja"}, "31": {"t": "Obszar Emocje: pasek zakładek", "o": "Szablon każdego obszaru: u góry <b>pasek zakładek obszaru</b> (Wiedza · Mój dziennik · Wzorce · Praktyki · Słuchaj · Schowek), dolny pasek bez zmian. Zakładki to widoki tych samych danych z filtrem obszaru. Baza wiedzy podpięta od razu.", "e": "3", "u": "U14", "tab": "space"}, "32": {"t": "Specjaliści i zgody", "o": "<b>Etap 3 (B2B).</b> Przypisany specjalista; każda zgoda osobna, domyślnie wyłączona, odwołalna. Pytania specjalisty widoczne w EVII. Sygnał w trudnej chwili tylko po potwierdzeniu klienta. EVIA nie jest systemem ratunkowym.", "e": "3", "u": "U8", "tab": "ja"}, "33": {"t": "Co EVIA o mnie wie · Co zrobiła EVIA", "o": "Historia wiedzy (refleksje z oceną, wzorce, ważne daty) — klient widzi i może usunąć (K4). „Co zrobiła EVIA”: każdy zapis z Cofnij. Tryb automatyczny domyślnie wyłączony.", "e": "1–2", "u": "U4 · U8", "tab": "ja"}, "34": {"t": "🎁 Sklep i prezenty", "o": "Aplikacja darmowa, zakupy w sklepie www (ESSEVIA / evia.org.pl). Przypomnienie o urodzinach z kalendarza, opcjonalnie z prezentem (esencja dla tej osoby, bon, naczynia, świece). Środki i kod rabatowy widoczne.", "e": "1", "u": "U11 · U13", "tab": "ja"}, "35": {"t": "Notatka w trakcie + 📷", "o": "Ścieżka z góry: nagrywam notatkę („jestem przed przychodnią…”), w trakcie 📷, zdjęcia przypinają się do niej. Po „Zakończ” EVIA podpowiada rodzaj, teczkę i powiązanie (wizyta z kalendarza). Nagranie kasowane po transkrypcji.", "e": "1", "u": "U12", "tab": "ja"}, "36": {"t": "Przypisz zdjęcie (od zdjęcia)", "o": "Najpierw zdjęcie, potem przypisanie. EVIA proponuje z treści zdjęcia (tekst czytany w telefonie), pory i ostatnich wpisów. Opcje: dołącz, nowa notatka, zostaw w „Do przypisania”.", "e": "1", "u": "U12", "tab": "ja"}};
+const SS=[...document.querySelectorAll('.scr')]; let hist=[]; let cur=1;
+function pokaz(n, wstecz){ if(!wstecz && cur && cur!==n) hist.push(cur); cur=n;
+ SS.forEach(s=>s.classList.toggle('on',+s.dataset.n===n));
+ document.querySelectorAll('.nav div').forEach(d=>d.classList.toggle('on',d.dataset.tab===TABMAP[n]));
+ const fab=document.getElementById('fab'); if(fab) fab.style.display=BEZFAB.includes(n)?'none':'flex';
+ const tr=document.getElementById('tresc'); if(tr) tr.scrollTop=0;
+ if(window.poPokaz) poPokaz(n); kohStart(n===28); }
+function wstecz(){ if(hist.length) pokaz(hist.pop(), true); }
+document.addEventListener('click',e=>{const el=e.target.closest('[data-to]'); if(el){e.preventDefault(); pokaz(+el.dataset.to);}
+ const kb=e.target.closest('.kb'); if(kb){ T=Math.min(8,Math.max(3,T+(kb.textContent.trim()==='+'?1:-1))); nT=T; document.getElementById('ktempo').textContent=[T,T,T,T].join(' · ');}});
+// Koherencja: kulka po kwadracie, tempo skokowo, zmiana od następnego okrążenia
+let T=4, nT=4, t0=0, raf=null; const SL=['wdech','zatrzymaj','wydech','zatrzymaj'];
+function kohStart(on){ if(raf){cancelAnimationFrame(raf); raf=null;} if(!on) return; t0=performance.now(); let T_ok=T;
+ const k=document.getElementById('kulka'), s=document.getElementById('kslowo');
+ function f(now){ let el=(now-t0)/1000; const okr=4*T_ok; if(el>=okr){ t0=now; el=0; T_ok=nT; }
+  const bok=Math.floor(el/T_ok), p=(el-bok*T_ok)/T_ok, W=200; let x=0,y=0;
+  if(bok===0){x=p*W;y=0} else if(bok===1){x=W;y=p*W} else if(bok===2){x=W-p*W;y=W} else {x=0;y=W-p*W}
+  k.style.left=(x-12)+'px'; k.style.top=(y-12)+'px'; s.textContent=SL[bok]; raf=requestAnimationFrame(f);} raf=requestAnimationFrame(f); }
+
+window.poPokaz=n=>{const i=INFO[n];document.getElementById('tyt').textContent=n+'. '+i.t;document.getElementById('spis').classList.remove('on');
+ document.getElementById('info').innerHTML='<b>Etap '+i.e+'</b>'+(i.u?' · '+i.u:'')+'<br>'+i.o;};
+pokaz(+location.hash.slice(1)||1); addEventListener('hashchange',()=>pokaz(+location.hash.slice(1)||1));</script></body></html>
